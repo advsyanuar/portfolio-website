@@ -1,0 +1,14 @@
+---
+import ColumnCardLayout from "@/layouts/ColumnCardLayout.astro";
+import { Marquee } from "@/components/react/Marquee";
+import { projectsData } from "@/data/mockMeta";
+import ProjectItem from "./react/ProjectItem";
+---
+
+<ColumnCardLayout title="Current Projects">
+  <Marquee pauseOnHover client:load>
+    {projectsData.map((item) => 
+      <ProjectItem project={item} />
+    )}
+  </Marquee>
+</ColumnCardLayout>

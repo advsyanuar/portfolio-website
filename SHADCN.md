@@ -1,0 +1,1 @@
+npx shadcn@latest init --preset b77VLV2Nfs --template vite

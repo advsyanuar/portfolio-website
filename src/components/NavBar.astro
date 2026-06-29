@@ -1,0 +1,34 @@
+---
+import { HomeIcon, PaletteIcon, SunIcon } from "lucide-react";
+import TooltipWrapper from "./react/TooltipWrapper";
+import { RiEnglishInput } from "react-icons/ri";
+import { Separator } from "./ui/separator";
+
+---
+
+<nav class="fixed bottom-0 left-0 h-fit w-full md:top-12 md:left-56 md:w-fit p-3 md:p-4 z-50 bg-surface/80 backdrop-blur-md border-t md:border border-outline-variant/30 shadow-[0px_10px_30px_rgba(0,0,0,0.5)]">
+  <div class="flex flex-row md:flex-col items-center justify-center gap-6">
+    <TooltipWrapper info="Home" client:load>
+        <a href="/" class="text-sm text-on-surface-variant hover:text-primary transition-colors">
+          <HomeIcon />
+        </a>
+    </TooltipWrapper>
+    <TooltipWrapper info="Works" client:load>
+      <a href="#" class="text-sm text-on-surface-variant hover:text-primary transition-colors">
+        <PaletteIcon />
+      </a>
+    </TooltipWrapper>
+    <Separator orientation="vertical" className="md:hidden" />
+    <Separator className="hidden md:block" />
+    <TooltipWrapper info="Light/Dark Mode" client:load>
+      <span class="text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+        <SunIcon />
+      </span>
+    </TooltipWrapper>
+    <TooltipWrapper info="Language" client:load>
+      <span class="text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">
+        <RiEnglishInput />
+      </span>
+    </TooltipWrapper>
+  </div>
+</nav>

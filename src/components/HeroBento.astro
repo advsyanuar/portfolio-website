@@ -1,0 +1,53 @@
+---
+import SpotlightCard from "./react/SpotlightCard";
+import { Button } from "@/components/ui/button"
+import { ContactMeButton } from "./react/ContactMeButton";
+import { personalData } from "@/data/mockMeta";
+import { CakeIcon, MapIcon } from "lucide-react";
+import PreferredLocations from "./react/PreferredLocations";
+
+const employmentStatusMap = (val: string): string => {
+  switch(val){
+    case "open": return "Open to Work";
+    case "employed": return "Currently Employed @company_name";
+    default: return "Unknown";
+  }
+}
+---
+
+<SpotlightCard className="flex flex-col md:flex-row items-center md:items-start gap-4 w-full" client:load spotlightColor="rgba(0, 229, 255, 0.2)">
+  <!-- <PhotoCarousel client:load /> -->
+  <img
+    alt="Professional Portrait"
+    class="w-44 aspect-square md:object-cover md:aspect-auto"
+    src="/pas-photo.jpg"
+  />
+  <div class="w-full flex flex-col justify-center">
+    <span class="text-base text-gray-200 font-bold mb-2 uppercase">{personalData.position}</span>
+    <div class="flex flex-wrap gap-3 mb-2">
+      <PreferredLocations title={employmentStatusMap(personalData.employmentStatus)} client:load />
+      <span class="px-4 py-1 bg-surface-variant/30 text-on-surface-variant text-xs border border-outline-variant/20">
+        {personalData.totalExperiences}+ years exp
+      </span>
+      <span class="flex items-center gap-1.5 px-4 py-1 bg-surface-variant/30 text-on-surface-variant text-xs border border-outline-variant/20">
+        <CakeIcon size={16} />
+        {personalData.birthday}
+      </span>
+      <span class="flex items-center gap-1.5 px-4 py-1 bg-surface-variant/30 text-on-surface-variant text-xs border border-outline-variant/20">
+        <MapIcon size={16} />
+        {personalData.location}
+      </span>
+    </div>
+    <h1 class="text-4xl font-bold mb-4">{personalData.fullname}</h1>
+    <p class="text-sm text-on-surface-variant">
+      {personalData.summary}
+    </p>
+    <div class="flex flex-wrap gap-3 mt-4 items-center">
+      <ContactMeButton client:load />
+      <a href="/CV - Yanuar Adinagoro Vishnu Saputro June 2026 - ENG.pdf" target="_blank">
+        <Button type="button" size="sm" variant="secondary">View CV</Button>
+      </a>
+      <p class="text-xs italic text-gray-300">Last updated 10 hours ago.</p>
+    </div>
+  </div>
+</SpotlightCard>
